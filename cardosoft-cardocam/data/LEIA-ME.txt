@@ -1,0 +1,2 @@
+Pasta de dados do CardoCam no Umbrel (config/ = config.yml e go2rtc.yaml, recordings/ = descargas do
+cartao SD, app/ = o codigo). Tem de existir no repositorio para o Umbrel a criar com o dono certo.

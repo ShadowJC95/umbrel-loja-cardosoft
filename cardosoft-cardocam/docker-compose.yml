@@ -1,0 +1,39 @@
+services:
+  # O Umbrel encaminha a porta da app (umbrel-app.yml: port 5082) para a app.
+  app_proxy:
+    environment:
+      APP_HOST: cardosoft-cardocam_web_1   # <id da app>_<servico>_1
+      APP_PORT: 8090
+      # Sem o login do Umbrel a frente: a app tem password propria (app.password no config.yml) e a app
+      # instalada no telemovel nao funcionaria atras do ecra de login do Umbrel.
+      PROXY_AUTH_ADD: "false"
+
+  web:
+    # Sem "image:" de proposito (como no Portal Cardosoft): o Umbrel tentaria descarrega-la de um registo.
+    # O deploy/instalar-umbrel.ps1 copia o codigo (com o Dockerfile) para data/app, e cada arranque da app
+    # ("up --build") constroi a imagem a partir dai, sobre a imagem publica python:3.13-slim.
+    build:
+      context: ${APP_DATA_DIR}/data/app
+    user: "1000:1000"   # dono da pasta de dados da app no Umbrel
+    init: true
+    restart: on-failure
+    stop_grace_period: 15s
+    environment:
+      HOME: /tmp
+      TAPO_LOCAL_CONFIG: /config/config.yml
+      TAPO_LOCAL_DATA: /data
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/config:ro   # config.yml + go2rtc.yaml
+      - ${APP_DATA_DIR}/data:/data              # recordings/ (descargas do cartao SD)
+    depends_on:
+      - go2rtc
+
+  go2rtc:
+    # Video (MSE/WebRTC) e audio bidirecional (tapo://). A API (1984) so e usada pelo "web", pela rede interna.
+    image: alexxit/go2rtc:1.10.0
+    restart: on-failure
+    ports:
+      - "8555:8555/tcp"   # WebRTC
+      - "8555:8555/udp"   # WebRTC
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/config:ro   # le /config/go2rtc.yaml

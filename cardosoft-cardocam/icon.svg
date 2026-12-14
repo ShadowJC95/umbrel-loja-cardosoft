@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- CardoCam: camara pan/tilt (cabeca redonda com lente e LED, sobre a base). Mesmo desenho dos PNG
+       gerados por deploy/gerar-icones.ps1. Estilo dos icones Cardosoft: 256x256, rx 56, gradiente, branco. -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fb923c"/>
+      <stop offset="1" stop-color="#c2410c"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#g)"/>
+  <!-- cabeca -->
+  <circle cx="128" cy="108" r="62" fill="none" stroke="#ffffff" stroke-width="14"/>
+  <!-- LED de estado -->
+  <circle cx="128" cy="65" r="5" fill="#ffffff"/>
+  <!-- lente -->
+  <circle cx="128" cy="110" r="30" fill="#ffffff"/>
+  <circle cx="128" cy="110" r="14" fill="#9a3412"/>
+  <circle cx="134" cy="104" r="4.5" fill="#ffffff"/>
+  <!-- pescoco e base -->
+  <rect x="117" y="174" width="22" height="20" fill="#ffffff"/>
+  <rect x="80" y="190" width="96" height="20" rx="10" fill="#ffffff"/>
+</svg>

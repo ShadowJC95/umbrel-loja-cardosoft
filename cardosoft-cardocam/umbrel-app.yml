@@ -1,0 +1,30 @@
+manifestVersion: 1
+id: cardosoft-cardocam
+storage:
+  dataRoot: data
+category: automation
+name: CardoCam
+version: "0.1.0"
+tagline: Câmaras Tapo sem a cloud da TP-Link
+icon: https://raw.githubusercontent.com/ShadowJC95/umbrel-loja-cardosoft/main/cardosoft-cardocam/icon.svg
+description: >-
+  Controla câmaras TP-Link Tapo (testada contra a API da TC72) só na rede local: vídeo ao vivo, PTZ, posições,
+  privacidade, deteções, áudio, falar pela câmara, gravações do cartão SD e eventos do Frigate.
+
+
+  A configuração (IP da câmara, palavras-passe e streams) fica em data/config no Umbrel: config.yml e
+  go2rtc.yaml. Tem password própria (utilizador admin): o login do Umbrel não aparece à frente, para a app
+  funcionar instalada no telemóvel.
+releaseNotes: Primeira versão como app do Umbrel.
+developer: Pessoal
+website: ""
+dependencies: []
+repo: ""
+support: ""
+port: 5082
+gallery: []
+path: ""
+defaultUsername: "admin"
+defaultPassword: ""
+submitter: Pessoal
+submission: ""
