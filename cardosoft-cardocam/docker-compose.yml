@@ -33,7 +33,9 @@ services:
     image: alexxit/go2rtc:1.10.0
     restart: on-failure
     ports:
-      - "8555:8555/tcp"   # WebRTC
-      - "8555:8555/udp"   # WebRTC
+      # WebRTC. Tem de ser igual ao webrtc.listen e ao webrtc.candidates do data/config/go2rtc.yaml.
+      # Se outra app ja usar a 8555 (ex.: o Frigate), a instalacao falha com "port is already allocated".
+      - "8555:8555/tcp"
+      - "8555:8555/udp"
     volumes:
       - ${APP_DATA_DIR}/data/config:/config:ro   # le /config/go2rtc.yaml
